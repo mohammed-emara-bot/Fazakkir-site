@@ -44,13 +44,13 @@
     background:radial-gradient(circle at 50% 38%, #FFF7D6 0%, #FFE08A 18%, #FFB84D 42%, #FF9A5A 66%, rgba(240,88,127,0) 80%);
     filter:blur(2px); opacity:.95; pointer-events:none;
   }
-  .rays{
-    position:absolute; bottom:-46vw; left:50%; transform:translateX(-50%);
-    width:150vw; height:150vw; border-radius:50%; pointer-events:none;
-    background:conic-gradient(from 0deg, rgba(255,224,138,.22) 0 6deg, transparent 6deg 24deg, rgba(255,184,77,.18) 24deg 30deg, transparent 30deg 48deg);
-    animation:spin 90s linear infinite; opacity:.7;
+  .glow{
+    position:absolute; bottom:-30vw; left:50%; transform:translateX(-50%);
+    width:130vw; height:130vw; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,224,138,.30) 0%, rgba(255,184,77,.16) 42%, rgba(240,88,127,0) 68%);
+    animation:breathe 9s ease-in-out infinite;
   }
-  @keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+  @keyframes breathe{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.04)}}
 
   .moon{
     position:relative; width:92px; height:92px; margin-bottom:10px;
@@ -68,7 +68,7 @@
   }
   .tagline{margin:10px 0 0; color:var(--text); opacity:.92; font-size:clamp(15px,4.2vw,18px)}
 
-  .cta-wrap{position:relative; margin-top:38px; display:flex; flex-direction:column; align-items:center; gap:12px}
+  .cta-wrap{position:relative; margin-top:48px; display:flex; flex-direction:column; align-items:center; gap:12px}
   .btn{
     position:relative; display:inline-flex; align-items:center; gap:12px;
     padding:19px 36px; border-radius:999px; text-decoration:none;
@@ -84,8 +84,8 @@
     50%{transform:translateY(-4px) scale(1.03); box-shadow:0 22px 48px rgba(255,184,77,.62)}
   }
   .peek{
-    position:absolute; top:-38px; left:50%; transform:translateX(-50%);
-    width:66px; height:66px; opacity:.95; pointer-events:none;
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    width:52px; height:52px; opacity:.95; pointer-events:none;
     filter:drop-shadow(0 0 18px rgba(255,224,138,.7));
     animation:float 5s ease-in-out infinite;
   }
@@ -128,7 +128,16 @@
   .final{text-align:center; padding-bottom:24px}
   .note{color:var(--muted); font-size:14px; margin:16px 0 0}
   footer{padding:24px 0 44px; text-align:center; color:var(--muted); font-size:13px; opacity:.8}
-  .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(142,92,217,.5),transparent);margin:0}
+  .sep{height:0;margin:0}
+  .horizon{
+    position:relative; height:120px; margin-top:-1px; overflow:hidden;
+    background:var(--night);
+  }
+  .horizon::before{
+    content:""; position:absolute; inset:-60% -30% auto -30%; height:220px;
+    background:radial-gradient(60% 100% at 50% 0%, rgba(255,154,90,.55) 0%, rgba(240,88,127,.22) 42%, rgba(18,10,36,0) 78%);
+    filter:blur(10px);
+  }
 
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important; transition:none!important}
@@ -140,7 +149,7 @@
 
 <header class="hero">
   <div class="stars" aria-hidden="true"></div>
-  <div class="rays" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
   <div class="sun" aria-hidden="true"></div>
 
   <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
@@ -185,7 +194,7 @@
   <div class="scroll-hint">انزل تحت تعرف أكتر ↓</div>
 </header>
 
-<div class="sep"></div>
+<div class="horizon" aria-hidden="true"></div>
 
 <main class="wrap">
 
