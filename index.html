@@ -29,6 +29,7 @@
 
   .hero{
     position:relative; min-height:100svh; overflow:hidden;
+    border-radius:0 0 46% 46% / 0 0 7% 7%;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
     text-align:center; padding:56px 20px 96px;
     background:
@@ -130,13 +131,14 @@
   footer{padding:24px 0 44px; text-align:center; color:var(--muted); font-size:13px; opacity:.8}
   .sep{height:0;margin:0}
   .horizon{
-    position:relative; height:120px; margin-top:-1px; overflow:hidden;
-    background:var(--night);
+    position:relative; height:150px; margin-top:-40px; overflow:visible;
+    background:transparent;
   }
   .horizon::before{
-    content:""; position:absolute; inset:-60% -30% auto -30%; height:220px;
-    background:radial-gradient(60% 100% at 50% 0%, rgba(255,154,90,.55) 0%, rgba(240,88,127,.22) 42%, rgba(18,10,36,0) 78%);
-    filter:blur(10px);
+    content:""; position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:120vw; height:300px;
+    background:radial-gradient(50% 60% at 50% 0%, rgba(255,196,120,.40) 0%, rgba(240,88,127,.18) 38%, rgba(18,10,36,0) 72%);
+    filter:blur(16px); pointer-events:none;
   }
 
   @media (prefers-reduced-motion: reduce){
