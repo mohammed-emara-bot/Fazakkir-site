@@ -18,7 +18,7 @@
     --text:#F6EEFF; --muted:#B9A8D9; --on-primary:#2A1250;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
+  html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
   body{
     background:var(--night); color:var(--text);
     font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
@@ -131,7 +131,7 @@
   footer{padding:24px 0 44px; text-align:center; color:var(--muted); font-size:13px; opacity:.8}
   .sep{height:0;margin:0}
   .horizon{
-    position:relative; height:150px; margin-top:-40px; overflow:visible;
+    position:relative; height:150px; margin-top:-40px; overflow:hidden;
     background:transparent;
   }
   .horizon::before{
